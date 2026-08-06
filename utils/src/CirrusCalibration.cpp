@@ -83,8 +83,13 @@ int applyCirrusCalibration(unsigned int card, const char* path) {
                     if (!mixer_get_ctl_by_name(mixer.get(), firmware.c_str())) {
                         break;
                     }
-                    const std::string name = prefixes[i] + "Calibration Resistance";
-                    controls[i] = mixer_get_ctl_by_name(mixer.get(), name.c_str());
+                    for (const char* suffix : {"Calibration Resistance", "DSP Set CAL_R"}) {
+                        const std::string name = prefixes[i] + suffix;
+                        controls[i] = mixer_get_ctl_by_name(mixer.get(), name.c_str());
+                        if (controls[i]) {
+                            break;
+                        }
+                    }
                     if (!controls[i]) {
                         break;
                     }
