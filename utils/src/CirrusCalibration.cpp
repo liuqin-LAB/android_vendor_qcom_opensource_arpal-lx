@@ -67,7 +67,7 @@ int applyCirrusCalibration(unsigned int card, const char* path) {
         layouts = {{"T ", "B "}};
         break;
     case 4:
-        layouts = {{"TL ", "TH ", "BL ", "BH "}};
+        layouts = {{"TL ", "TH ", "BL ", "BH "}, {"TL ", "TR ", "BL ", "BR "}};
         break;
     }
 
