@@ -113,6 +113,9 @@ cc_library_shared {
     ] + select(soong_config_variable("qtiaudio", "feature_ec_ref_capture"), {
         "true": ["device/src/ECRefDevice.cpp"],
         default: [],
+    }) + select(soong_config_variable("qtiaudio", "cirrus_calibration_resistance"), {
+        "true": ["utils/src/CirrusCalibration.cpp"],
+        default: [],
     }),
 
     export_include_dirs: ["inc"],
