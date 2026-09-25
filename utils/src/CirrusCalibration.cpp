@@ -23,7 +23,7 @@
 #include <tinyalsa/asoundlib.h>
 
 int applyCirrusCalibration(unsigned int card, const char* path) {
-    constexpr unsigned int maxChannels = 4;
+    constexpr unsigned int maxChannels = 8;
     constexpr uint32_t minResistance = 7728;
     constexpr uint32_t maxResistance = 10454;
     std::array<uint32_t, maxChannels> resistance{};
@@ -43,7 +43,7 @@ int applyCirrusCalibration(unsigned int card, const char* path) {
     }
     const auto channels = info.st_size / sizeof(uint32_t);
     if (info.st_size % sizeof(uint32_t) ||
-        (channels != 1 && channels != 2 && channels != 4)) {
+        (channels != 1 && channels != 2 && channels != 4 && channels != 8)) {
         ALOGE("Invalid calibration length: %lld", static_cast<long long>(info.st_size));
         return -EINVAL;
     }
@@ -68,6 +68,9 @@ int applyCirrusCalibration(unsigned int card, const char* path) {
         break;
     case 4:
         layouts = {{"TL ", "TH ", "BL ", "BH "}, {"TL ", "TR ", "BL ", "BR "}};
+        break;
+    case 8:
+        layouts = {{"TLH ", "TRH ", "BLH ", "BRH ", "TLL ", "TRL ", "BLL ", "BRL "}};
         break;
     }
 
